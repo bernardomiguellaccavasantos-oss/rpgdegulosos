@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Mestre RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <button class="tab-btn active" onclick="tab('mapa')">🗺️ Mapa</button>
+        <button class="tab-btn" onclick="tab('fichas')">👤 Personagens</button>
+        <button class="tab-btn" onclick="tab('dados')">🎲 Dados</button>
+        <button class="tab-btn" onclick="tab('notas')">📝 Notas</button>
+    </nav>
+
+    <div id="mapa" class="container active">
+        <div class="box">
+            <label>Carregar Mapa:</label>
+            <input type="file" id="map-upload" accept="image/*">
+        </div>
+        <div id="map-wrapper">
+            <img id="map-img" src="" alt="Carregue seu mapa">
+        </div>
+    </div>
+
+    <div id="fichas" class="container">
+        <div class="box">
+            <h3>Novo Personagem</h3>
+            <div class="grid">
+                <input type="text" id="p-nome" placeholder="Nome do Herói">
+                <input type="text" id="p-classe" placeholder="Classe (Ex: Guerreiro)">
+                <select id="p-raca" onchange="calcPts()">
+                    <option value="Nenhum">Escolha a Raça...</option>
+                    <option value="Humano">Humano</option>
+                    <option value="Elfo">Elfo</option>
+                    <option value="Anão">Anão</option>
+                    <option value="Dragonborn">Dragonborn</option>
+                    <option value="Orc">Orc</option>
+                    <option value="Goblin">Goblin</option>
+                    <option value="Tiefling">Tiefling</option>
+                    <option value="Fada">Fada</option>
+                    <option value="Meio-fera">Meio-fera</option>
+                    <option value="Tritão">Tritão</option>
+                </select>
+            </div>
+            
+            <div class="pts-info">
+                Pontos Restantes: <span id="pts">37</span> <small>(Buffs de raça aplicados automaticamente)</small>
+            </div>
+
+            <div class="grid attrs-grid">
+                <div>VID <input type="number" class="attr" id="v-vid" value="0" oninput="calcPts()"></div>
+                <div>FOR <input type="number" class="attr" id="v-for" value="0" oninput="calcPts()"></div>
+                <div>AGI <input type="number" class="attr" id="v-agi" value="0" oninput="calcPts()"></div>
+                <div>SOR <input type="number" class="attr" id="v-sor" value="0" oninput="calcPts()"></div>
+                <div>CAR <input type="number" class="attr" id="v-car" value="0" oninput="calcPts()"></div>
+                <div>INT <input type="number" class="attr" id="v-int" value="0" oninput="calcPts()"></div>
+                <div>PER <input type="number" class="attr" id="v-per" value="0" oninput="calcPts()"></div>
+            </div>
+
+            <h4>Ataques <button onclick="addAtaque()" class="add-atk-btn">➕</button></h4>
+            <div id="area-ataques">
+                </div>
+
+            <button class="btn-save" onclick="salvarPersonagem()">Salvar no Banco de Dados</button>
+        </div>
+        <div id="lista-personagens"></div>
+    </div>
+
+    <div id="dados" class="container">
+        <div class="box dice-box">
+            <div id="d-res">--</div>
+            <div class="dice-grid">
+                <button onclick="roll(4)">D4</button>
+                <button onclick="roll(6)">D6</button>
+                <button onclick="roll(8)">D8</button>
+                <button onclick="roll(10)">D10</button>
+                <button onclick="roll(12)">D12</button>
+                <button onclick="roll(20)">D20</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notas" class="container">
+        <textarea id="notepad" placeholder="Suas notas salvam sozinhas..."></textarea>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
